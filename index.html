@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Especial</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Notificación inicial -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <div class="notification-icon">✉️</div>
+            <div class="notification-text">
+                <p class="notification-title">Tienes un nuevo mensaje</p>
+                <p class="notification-subtitle">Revisa tu carta especial</p>
+            </div>
+            <div class="notification-close">&times;</div>
+        </div>
+    </div>
+
+    <!-- Carta animada -->
+    <div class="letter-container">
+        <div class="letter-image" id="letterContainer">
+            <div class="animated-mail">
+                <div class="back-fold"></div>
+                <div class="letter">
+                    <div class="letter-border"></div>
+                    <div class="letter-title"></div>
+                    <div class="letter-context"></div>
+                    <div class="letter-stamp">
+                        <div class="letter-stamp-inner"></div>
+                    </div>
+                </div>
+                <div class="top-fold"></div>
+                <div class="body"></div>
+                <div class="left-fold"></div>
+            </div>
+            <div class="shadow"></div>
+        </div>
+        <div class="instruction-text">
+        </div>
+    </div>
+
+    <!-- Modal de la carta abierta -->
+    <div id="letterModal" class="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="letter-paper" id="letterPaper">
+                <div class="letter-header">
+                    <h1 id="letterTitle">Carta Especial</h1>
+                    <div class="letter-date" id="letterDate">14 de Marzo, 2026</div>
+                </div>
+                <div class="letter-body" id="letterBody">
+                    <p class="greeting" id="greeting"></p>
+                    <p id="paragraph1"></p>
+                    <p id="paragraph2"></p>
+                    <p id="paragraph3"></p>
+                    <p id="paragraph4"></p>
+                    <p class="signature" id="signature1"></p>
+                    <p class="signature-name" id="signature2"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje de amor final -->
+    <div id="loveMessage" class="love-message">
+        <p id="loveText"></p>
+    </div>
+
+    <script>
+        // Textos para el efecto typing
+        const letterTexts = {
+            greeting: "Querida Esposa Paula🤭🤭💗💗,",
+            paragraph1: "Amuchiii feliz cumple mes, espero estes bien, esta vez quiero hacerlo de una forma poco habitual, me gusta ser creativo e impresionarte todos los dias, esto es lo que me haces, haces que quiera innovar para impresionarte y sacarte una sonrisa todos los dias.",
+            paragraph2: "Quiero expresarte de alguna forma que te amo porque se que estas palabras se quedan cortas con lo que realmente yo siento por ti, nunca pense encontrarme con una mujer tan perfecta como tu, estoy tan feliz de que me hayas dado la oportunidad de conocerte, gracias por hacerme tan feliz y a pesar de todas las adversidades que tengamos siempre te elegire a ti,porque TE AMO💗.",
+            paragraph3: "Eres mi vida entera, eres mi luna, mi margarita. Siempre estare contigo, te apoyare en todo, quiero hacer las cosas bien, quiero una familia contigo, vivir mi vida a tu lado, quiero cumplir todas esas metas que tenemos juntos, hacerte feliz,que te sientas orgullosa de mi.",
+            paragraph4: "Todos los dias miro las fotos que me mandaste y las que tengo en la galeria, cada dia me doy cuenta que te quiero para siempre, de lo feliz que soy a tu lado y la de tu familia que tambien es mi familia ya, los quiero demasiado,estoy muy feliz de tenerte en mi vida, no te vayas nunca.",
+            paragraph5: "Esta carta es para expresarte lo mucho que te quiero, pero tambien para demostrarte que nada es imposible(es programacion🤭) y que haria cualquier cosa por ti, por verte feliz y sacarte una sonrisa, espero que te guste, TE AMO MUCHOOOOOO,MUCHITOOOOOO,MUCHOTEEEEE,nunca olvides que siempre vas a ser mi princesa, mi niña hermosa, mi todo, mi lugar fav, mi estrella y mi margarita.",
+            signature1: "Con cariño y admiración,",
+            signature2: "Tu Esposo Javi🤭🤭💗💗"
+        };
+
+        const loveMessageText = "Te amo mucho mi pushu pushu";
+
+        // Función para efecto typing
+        function typeText(element, text, speed = 30) {
+            return new Promise((resolve) => {
+                element.textContent = '';
+                let i = 0;
+                const timer = setInterval(() => {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(timer);
+                        resolve();
+                    }
+                }, speed);
+            });
+        }
+
+        // Función para mostrar la carta con typing
+        async function showLetterWithTyping() {
+            const modal = document.getElementById('letterModal');
+            const letterPaper = document.getElementById('letterPaper');
+            
+            // Mostrar modal con animación
+            modal.style.display = 'block';
+            modal.classList.add('modal-show');
+            
+            // Animación de entrada del papel
+            setTimeout(() => {
+                letterPaper.classList.add('letter-entrance');
+            }, 100);
+
+            // Esperar a que termine la animación de entrada
+            setTimeout(async () => {
+                // Typing secuencial de cada párrafo
+                await typeText(document.getElementById('greeting'), letterTexts.greeting, 40);
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await typeText(document.getElementById('paragraph1'), letterTexts.paragraph1, 25);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                await typeText(document.getElementById('paragraph2'), letterTexts.paragraph2, 25);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                await typeText(document.getElementById('paragraph3'), letterTexts.paragraph3, 25);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                
+                await typeText(document.getElementById('paragraph4'), letterTexts.paragraph4, 25);
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await typeText(document.getElementById('signature1'), letterTexts.signature1, 35);
+                await new Promise(resolve => setTimeout(resolve, 200));
+                
+                await typeText(document.getElementById('signature2'), letterTexts.signature2, 35);
+            }, 800);
+        }
+
+        // Función para cerrar la carta
+        function closeLetter() {
+            const modal = document.getElementById('letterModal');
+            const letterPaper = document.getElementById('letterPaper');
+            const loveMessage = document.getElementById('loveMessage');
+            
+            // Animación de salida
+            letterPaper.classList.add('letter-exit');
+            
+            setTimeout(() => {
+                modal.classList.remove('modal-show');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    letterPaper.classList.remove('letter-entrance', 'letter-exit');
+                    
+                    // Limpiar textos
+                    Object.keys(letterTexts).forEach(key => {
+                        const element = document.getElementById(key);
+                        if (element) element.textContent = '';
+                    });
+                    
+                    // Mostrar mensaje de amor
+                    loveMessage.classList.add('show');
+                    typeText(document.getElementById('loveText'), loveMessageText, 100);
+                    
+                    // Ocultar mensaje después de 4 segundos
+                    setTimeout(() => {
+                        loveMessage.classList.remove('show');
+                    }, 4000);
+                }, 300);
+            }, 500);
+        }
+
+        // Mostrar notificación al cargar la página
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('notification').classList.add('show');
+                
+                // Auto-ocultar notificación después de 5 segundos
+                setTimeout(() => {
+                    document.getElementById('notification').classList.remove('show');
+                }, 5000);
+            }, 1000);
+        });
+
+        // La notificación ahora solo se cierra, no abre la carta
+        document.querySelector('.notification-close').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('notification').classList.remove('show');
+        });
+
+        // Solo la carta abre el modal
+        document.getElementById('letterContainer').addEventListener('click', function() {
+            document.getElementById('notification').classList.remove('show');
+            showLetterWithTyping();
+        });
+
+        // Cerrar modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            closeLetter();
+        });
+
+        // Cerrar modal haciendo clic en el overlay
+        document.getElementById('modalOverlay').addEventListener('click', function() {
+            closeLetter();
+        });
+    </script>
+</body>
+</html>
